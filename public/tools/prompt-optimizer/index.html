@@ -453,7 +453,7 @@ body{background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.6;f
       <span class="legend-item"><span class="spec-chip"><span class="light-only">Black tag</span><span class="dark-only">Cream tag</span></span> other areas where the model also performs well</span>
       <span class="legend-item"><span class="dual-score"><span class="ds ds-adv">8.4<span class="ds-cap">adv</span></span><span class="ds ds-sent up">&#9650;8.7<span class="ds-cap">sent</span></span></span> two scores per model &mdash; <strong>adv</strong> is our research-based capability rating, <strong>sent</strong> is that same rating shifted by community reception (&#9650; above / &#9660; below). Pick a specialty to score that one dimension.</span>
       <span class="legend-item"><span class="reception rc-sleeper"><span class="dot"></span>Sleeper</span> a computed tag: the sentiment score lands <em>above</em> the advertised score &mdash; a possible best or near-best-in-class pick. Community-sourced, dated, and volatile.</span>
-      <span class="legend-item"><span class="free-badge"><span class="star">&#9733;</span>Free tier</span> a golden tag names <em>how</em> it's free &mdash; <strong>Open weights</strong> (run it yourself), <strong>Free tier</strong> (free plan/app, usually sign-up + limited use), <strong>Free trial</strong> (one-off starter credits), or <strong>Free credits</strong> (recurring daily/monthly allowance). Hover, or open a model, for the exact terms and the official link. Checked Nov 2026 &mdash; availability may change.</span>
+      <span class="legend-item"><span class="free-badge"><span class="star">&#9733;</span>Free tier</span> a golden tag names <em>how</em> it's free &mdash; <strong>Open weights</strong> (run it yourself), <strong>Free tier</strong> (free plan/app, usually sign-up + limited use), <strong>Free trial</strong> (one-off starter credits), or <strong>Free credits</strong> (recurring daily/monthly allowance). Hover, or open a model, for the exact terms and the official link. Checked Dec 2026 &mdash; availability may change.</span>
     </div>
     <div class="model-grid" id="modelGrid"></div>
   </div>
@@ -566,7 +566,7 @@ body{background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.6;f
   <div class="wordmark">GBX</div>
   <div class="lockup">Professional&nbsp;&nbsp;Services</div>
   <div class="rule"></div>
-  Prompt Optimizer. Research-backed prompt engineering for <span id="footerModelCount">160</span> AI models.<br>
+  Prompt Optimizer. Research-backed prompt engineering for <span id="footerModelCount">165</span> AI models.<br>
   A free tool by <a href="https://gbxps.com?utm_source=prompt-optimizer&amp;utm_medium=footer&amp;utm_campaign=ai-funnel" target="_blank" rel="noopener" style="color:#fff;border-bottom:1px solid rgba(255,255,255,.4);text-decoration:none">gbxps.com</a> &middot; GBX PS PTY LTD &copy; 2026
 </footer>
 
@@ -651,6 +651,7 @@ const MODELS = [
   {id:"kling-o1-i",name:"Kling O1",type:"image",family:"Kling",desc:"Multi-reference & visual input remix",provider:"Kuaishou",spec:{edit:9,adh:7}},
   {id:"flux-kontext-pro",name:"Flux Kontext Pro",type:"image",family:"Flux",desc:"Enhanced context consistency",provider:"Black Forest Labs",spec:{edit:10,photo:8,text:7}},
   {id:"gpt-image-1.5",name:"GPT Image 1.5",type:"image",family:"GPT Image",desc:"OpenAI's flagship image model",provider:"OpenAI",spec:{adh:9,text:9,edit:9,design:8,photo:8}},
+  {id:"flux-3-1-image",name:"FLUX 3.1 Image",type:"image",family:"Flux",desc:"Black Forest Labs' faster/cheaper gen-3.1 (Dec 3): ~3s 1-MP images, Quality & Fast modes, ~69% cheaper than FLUX 3; mask edits, hex colors, in-image text",provider:"Black Forest Labs",spec:{photo:9,adh:9,edit:9,text:8,speed:9}},
   {id:"flux-3-image",name:"FLUX 3 Image",type:"image",family:"Flux",desc:"Black Forest Labs' gen-3 flagship (managed API); multimodal image/video/audio lineage",provider:"Black Forest Labs",spec:{photo:9,adh:9,text:8,edit:8}},
   {id:"flux-3-image-klein",name:"FLUX 3 Image Klein",type:"image",family:"Flux",desc:"Open-weights gen-3 variant (Oct 15): local inference & fine-tuning",provider:"Black Forest Labs",spec:{speed:8,photo:8,adh:7}},
   {id:"flux-2-pro",name:"Flux 2 Pro",type:"image",family:"Flux",desc:"Enhanced speed & multi-reference",provider:"Black Forest Labs",spec:{photo:9,adh:9,text:8,edit:8,speed:7}},
@@ -701,7 +702,8 @@ const MODELS = [
   {id:"google-gemini-tts",name:"Gemini TTS (Chirp 3 HD)",type:"audio",family:"Google Cloud",desc:"Directable multilingual cloud TTS with cloning",provider:"Google",spec:{voice:9,control:8,speed:8}},
   {id:"azure-neural-tts",name:"Azure Neural HD TTS",type:"audio",family:"Azure AI Speech",desc:"Enterprise TTS with deep SSML control",provider:"Microsoft",spec:{voice:8,control:8,speed:8}},
   {id:"minimax-speech",name:"MiniMax Speech 2.5",type:"audio",family:"MiniMax Audio",desc:"Multilingual TTS with 10-second cloning",provider:"MiniMax",spec:{voice:8,control:8,speed:7}},
-  {id:"fish-audio-s2",name:"Fish Audio S2 Pro",type:"audio",family:"Fish Audio",desc:"Fast-cloning TTS with open lineage",provider:"Fish Audio",spec:{voice:8,control:8,speed:8}},
+  {id:"fish-audio-s3",name:"Fish Audio S3 Pro",type:"audio",family:"Fish Audio",desc:"Voice-agent flagship (Dec 2): top pronunciation robustness on hard spans (prices, emails, numbers), ~80ms first-audio, 68 languages",provider:"Fish Audio",spec:{voice:8,control:8,speed:9}},
+  {id:"seed-tts-3",name:"Seed TTS 3.0",type:"audio",family:"ByteDance Seed",desc:"ByteDance TTS (Dec 2026): 1,000+ voices, 100+ languages & 17 Chinese dialects, cloning, 80+ inline emotion/sound tags",provider:"ByteDance",spec:{voice:8,control:8,speed:8}},
   {id:"openai-gpt-realtime",name:"OpenAI gpt-realtime",type:"audio",family:"OpenAI",desc:"Steerable realtime speech-to-speech & TTS",provider:"OpenAI",spec:{voice:8,control:7,speed:9}},
   {id:"cartesia-sonic-3",name:"Cartesia Sonic 3",type:"audio",family:"Cartesia",desc:"Ultra-low-latency streaming voice for agents",provider:"Cartesia",spec:{voice:7,control:7,speed:10}},
   {id:"inworld-tts-2",name:"Inworld Realtime TTS-2",type:"audio",family:"Inworld",desc:"Budget realtime voice; topped the realtime & controlled-voice arenas",provider:"Inworld AI",spec:{voice:8,control:7,speed:9}},
@@ -739,8 +741,11 @@ const MODELS = [
   {id:"meta-muse-ember",name:"Meta Muse Ember",type:"text",family:"Muse",desc:"Meta's cheapest agent model (Nov 9): 1M context, matches Haiku 5.5 at ~1/3 the cost per task",provider:"Meta",spec:{game:7,write:6,world:6,brain:6,follow:8,long:9}},
   {id:"tencent-hy4",name:"Tencent Hunyuan Hy4",type:"text",family:"Hunyuan",desc:"Tencent's frontier LLM (Nov 4): 770B MoE, first Hy with vision & computer-use (cross-model standing unproven)",provider:"Tencent",spec:{game:7,write:7,world:7,brain:8,follow:8,long:9}},
   {id:"qwen4-max",name:"Qwen4-Max",type:"text",family:"Qwen",desc:"Alibaba's frontier LLM (Nov 16, API): 1M context; open weights not yet released",provider:"Alibaba",spec:{game:8,write:7,world:7,brain:8,follow:8,long:9}},
+  {id:"amazon-ergo",name:"Amazon Ergo",type:"text",family:"Amazon",desc:"Amazon's first open-weight LLM (Dec 1): 1.1T MoE (55B active), 1M context, tuned for long-horizon agentic coding; Trainium-optimized",provider:"Amazon",spec:{game:8,write:6,world:6,brain:8,follow:8,long:9}},
+  {id:"qwen4-35b-a3b",name:"Qwen4-35B-A3B",type:"text",family:"Qwen",desc:"Alibaba's first open-weight Qwen4 (Dec 3): Apache 2.0, ~35B/3.8B-active MoE, runs on a laptop; multimodal input",provider:"Alibaba",spec:{game:7,write:6,world:6,brain:6,follow:7,long:9}},
+  {id:"glm-5-4",name:"GLM-5.4",type:"text",family:"GLM",desc:"Z.ai's first Loop Transformer flagship (API GA Dec 2): adds vision; vendor claims 2-3T-dense-class intelligence (no independent score yet)",provider:"Zhipu / Z.ai",spec:{game:8,write:6,world:6,brain:8,follow:8,long:9}},
   {id:"deepseek-v4-pro",name:"DeepSeek V4-Pro",type:"text",family:"DeepSeek",desc:"Open-weights; best single-shot spec-to-patch code generation",provider:"DeepSeek",spec:{game:9,write:6,world:6,brain:8,follow:7,long:7}},
-  {id:"glm-5-3",name:"GLM-5.3",type:"text",family:"GLM",desc:"Open-weights; long agentic coding loops & security auditing",provider:"Zhipu / Z.ai",spec:{game:8,write:6,world:6,brain:7,follow:8,long:9}},
+  {id:"glm-5-3",name:"GLM-5.3",type:"text",family:"GLM",desc:"Open-weights; superseded by GLM-5.4 (Dec 2) as Z.ai's flagship",provider:"Zhipu / Z.ai",spec:{game:8,write:6,world:6,brain:7,follow:8,long:9}},
   {id:"grok-4-7",name:"Grok 4.7",type:"text",family:"Grok",desc:"xAI's frontier (Sep 21): budget long-horizon agentic work; coding & instruction trail, verbose",provider:"xAI",spec:{game:7,write:9,world:9,brain:9,follow:7,long:8}},
   {id:"grok-4-6",name:"Grok 4.6",type:"text",family:"Grok",desc:"xAI's prior model; unconventional ideation and worldbuilding",provider:"xAI",spec:{game:7,write:9,world:9,brain:9,follow:7,long:6}},
 ];
@@ -792,7 +797,7 @@ const SPECIALTIES = {
 //       loved | mixed | hype (unproven). adj: high-confidence
 // per-dimension nudges applied only in the community-adjusted view.
 // ═══════════════════════════════════════════════════════
-const SENTIMENT_DATE = "Nov 2026";
+const SENTIMENT_DATE = "Dec 2026";
 const SENTIMENT = {
   // — Text / LLM —
   "claude-fable-5-2": {mood:"loved", note:"Still #1 on the AA Intelligence Index as of late Nov, holding the top spot through the GPT-6.2 and Gemini 4 wave: ~30% faster than 5.1 at $8/$40. The top 10 reshuffled beneath it (GPT-6.2 Astra #3, Gemini 4 Neon #6, Carbon #8), but Fable 5.2 leads. No free path.", adj:{}},
@@ -822,7 +827,10 @@ const SENTIMENT = {
   "grok-4-7": {mood:"mixed", note:"xAI's frontier (Sep 21) at the same low price as 4.6: a 'budget frontier' strong on long-horizon agentic knowledge work and legal/finance, but coding and instruction-tightness trail Claude and GPT-6, and verbosity inflates real cost. Worldbuilding and ideation stay its creative strengths.", adj:{game:-1, follow:-1}},
   "grok-4-6": {mood:"gap", note:"Best-in-class real-time research and price, but 'robotic' creative writing and weaker real-world coding than benchmarks imply; superseded as xAI's frontier by Grok 4.7 (Sep 21).", adj:{write:-1, game:-1, brain:1}},
   "deepseek-v4-pro": {mood:"loved", note:"Open-weights and the community's spec-to-patch codegen pick — highest open-weight SWE-bench Verified; its planned Sep 14 retirement was cancelled so it stays current. Weak at prose; reach for it on well-specified coding tasks.", adj:{}},
-  "glm-5-3": {mood:"sleeper", note:"The open-weights momentum pick: ~50% coding gain over 5.2 and emergent security-audit strength on long agentic loops; lags DeepSeek on one-shot codegen and is weak at prose.", adj:{}},
+  "glm-5-3": {mood:"gap", note:"Superseded by GLM-5.4 (Dec 2) as Z.ai's flagship; still a solid open-weights pick for long agentic coding loops and security auditing, weak at prose.", adj:{}},
+  "glm-5-4": {mood:"hype", note:"Z.ai's first 'Loop Transformer' flagship (API GA Dec 2, after a Nov 23 Coding-Plan preview): adds vision and vendor-claimed 2-3T-dense-class intelligence, but there is no independent AA/LMArena score yet and open weights have not shipped — weigh the claims accordingly.", adj:{}},
+  "amazon-ergo": {mood:"hype", note:"Amazon's first in-house open-weight LLM (Dec 1, re:Invent): a 1.1T MoE tuned for long-horizon agentic coding with a 1M context, free to self-host and fast on Trainium. Amazon claims #1 among US open-weights on its coding benchmarks, but reporting notes Moonshot Kimi K3.1 Pro beats it on several, and there is no independent arena score yet.", adj:{}},
+  "qwen4-35b-a3b": {mood:"sleeper", note:"The first open-weight Qwen4 (Dec 3, Apache 2.0): a small ~35B/3.8B-active MoE that runs on a 32GB laptop and leads its open-weight size class (AA Index ~25), though it trails the larger Qwen and flagship models and is slow/verbose. The free local pick of the week.", adj:{}},
   "inworld-tts-2": {mood:"sleeper", note:"Topped the realtime and controlled-voice arenas at launch and is priced for scale — the value pick for interactive voice agents, though not a premium-VO acting model.", adj:{}},
   // — Image —
   "gpt-image-2-6-sunburst": {mood:"loved", note:"Still #1 text-to-image on the AA arena, though MAI-Image 2.7 took the editing crown (Nov 17): top prompt adherence, plus native GIF output, SVG vector export and markup-based local edits. Free in ChatGPT.", adj:{}},
@@ -833,7 +841,8 @@ const SENTIMENT = {
   "seedream-5-5": {mood:"sleeper", note:"ByteDance's Nov 9 refresh: the headline is native RGBA transparent-asset output and pixel-stable editing across up to 100 rounds without color drift (vendor demo, not yet independently verified), plus more photorealism.", adj:{}},
   "krea-3": {mood:"sleeper", note:"A production editing pick (Oct): most edits under ~8s at native 2K and ~11x lower latency than GPT Image 2.5 at comparable quality, for about $0.06 an image. Ultra and Fast tiers; closed weights.", adj:{}},
   "fibo-2-0": {mood:"sleeper", note:"Bria's open-weights 8B does generation and instruction editing in one model and is the #1 open-weights editor on Artificial Analysis — trained only on licensed data with strong JSON prompt control. Catch: CC BY-NC weights, so commercial use needs a paid Bria license.", adj:{}},
-  "flux-3-image": {mood:"mixed", note:"Black Forest Labs' gen-3 flagship (managed API, GA ~Oct): a capable multimodal step up but mid-board on the arenas (~#15 T2I) rather than a leader; the open Klein variant is the one that drew the community.", adj:{}},
+  "flux-3-1-image": {mood:"sleeper", note:"BFL's Dec 3 refresh jumped ~14 places on both AA image boards (T2I #7, editing #8) while cutting price ~69% vs FLUX 3: ~3s 1-MP images in Quality or Fast mode, mask edits, exact hex colors, in-image text change and multi-reference consistency. Not an arena #1, but a strong value step. Free trial in BFL's Image Studio.", adj:{}},
+  "flux-3-image": {mood:"mixed", note:"Black Forest Labs' gen-3 flagship (managed API, GA ~Oct): a capable multimodal step up but mid-board on the arenas (~#15 T2I) rather than a leader; superseded by the cheaper, higher-ranked FLUX 3.1 Image (Dec 3).", adj:{}},
   "juggernaut-flux-pro": {mood:"sleeper", note:"Credited with fixing Flux's 'wax skin' — best-in-class believable portraits from simple prompts.", adj:{port:2, photo:1}},
   "juggernaut-xl": {mood:"mixed", note:"Still loved for local, uncensored photoreal work; SDXL-era weak prompt adherence and in-image text.", adj:{adh:-1}},
   "gpt-image-2-5-sunburst": {mood:"loved", note:"Held #1 on both arenas from Sep 8 until GPT Image 2.6 passed it (Nov 4): now #2-3 but still excellent — sharp detail, natural lighting, reliable multi-turn edits. Nano Banana 2 still wins some pure-photorealism rounds.", adj:{}},
@@ -905,7 +914,8 @@ const SENTIMENT = {
   "google-gemini-tts": {mood:"sleeper", note:"Tops the TTS arenas yet gets far less creator buzz than ElevenLabs; Gemini-TTS takes plain-English delivery direction and Chirp 3 HD clones from a short clip.", adj:{voice:1}},
   "azure-neural-tts": {mood:"mixed", note:"Trusted for reliability, huge language coverage, and unmatched SSML control, but stock voices feel less expressive than 2026 LLM-TTS rivals.", adj:{}},
   "minimax-speech": {mood:"sleeper", note:"Repeatedly hit #1 on TTS arenas over OpenAI and ElevenLabs yet remains under-adopted in Western workflows.", adj:{voice:1}},
-  "fish-audio-s2": {mood:"loved", note:"Favorite of the self-host crowd: strong arena results, word-level emotion tags in S2, and a cheap API with an open repo.", adj:{}},
+  "fish-audio-s3": {mood:"loved", note:"S3 Pro (Dec 2) is Fish's voice-agent flagship, built to nail hard spans (prices, emails, addresses, numbers): tops the Artificial Analysis pronunciation-robustness test (95.8%) and ties for #1 on the Speech Arena, with ~80ms first-audio and a free 's3-pro-free' tier through year-end. Fish still points to Drama 3 for expressive audiobook/character work.", adj:{}},
+  "seed-tts-3": {mood:"sleeper", note:"ByteDance's Dec TTS: the headline is breadth — 1,000+ preset voices, 100+ languages plus 17 Chinese dialects, few-second cloning, and 80+ inline tags to control emotion and nonverbal sounds right in the text. Chinese-market flagship for localization; no model-specific free tier confirmed.", adj:{}},
   "openai-gpt-realtime": {mood:"mixed", note:"Praised for latency, steerability, and value; some find the fixed voice set less emotionally rich than ElevenLabs or Hume and dislike the no-cloning limit.", adj:{voice:-1}},
   "cartesia-sonic-3": {mood:"mixed", note:"Undisputed latency king and cheap at scale, but reviewers note it ranks mid-pack on pure quality and needs manual pitch/speed/emotion tuning.", adj:{speed:1, voice:-1}},
   "chatterbox": {mood:"loved", note:"Open-source favorite with a one-knob emotion-exaggeration control; Resemble's blind test had 65.3% prefer it over ElevenLabs (vendor-run, weigh accordingly).", adj:{}},
@@ -922,7 +932,7 @@ const SENTIMENT = {
 // never a third-party "free key" aggregator. Free tiers change,
 // so this is dated and links out for the user to verify.
 // ═══════════════════════════════════════════════════════
-const FREE_CHECKED = "Nov 2026";
+const FREE_CHECKED = "Dec 2026";
 const FREE_ACCESS = {
   // — Text / LLM (only the model the free tier actually serves) —
   "claude-sonnet-5-5": {url:"https://claude.ai", how:"Free tier on claude.ai (usage-limited)"},
@@ -971,6 +981,7 @@ const FREE_ACCESS = {
   "openart-sdxl": {url:"https://openart.ai", how:"Free plan with daily free generations"},
   "z-image": {url:"https://huggingface.co/Tongyi-MAI/Z-Image-Turbo", how:"Open weights (Apache 2.0); free demo on Hugging Face"},
   "flux-3-image-klein": {url:"https://huggingface.co/black-forest-labs", how:"Open weights on Hugging Face (free to self-host & fine-tune)"},
+  "flux-3-1-image": {url:"https://bfl.ai", how:"Free trial in Black Forest Labs' Image Studio (intro half-price promo on the API until Dec 17)"},
   "flux-2-klein": {url:"https://huggingface.co/black-forest-labs", how:"Open weights on Hugging Face (Klein-4B is Apache 2.0)"},
   "krea-3": {url:"https://www.krea.ai", how:"Free plan on krea.ai (~100 units/day)"},
   "fibo-2-0": {url:"https://huggingface.co/briaai", how:"Open weights on Hugging Face (CC BY-NC, non-commercial; commercial needs a Bria license)"},
@@ -1030,12 +1041,14 @@ const FREE_ACCESS = {
   "google-gemini-tts": {url:"https://cloud.google.com/text-to-speech", how:"Free monthly character quota + new-account trial credits"},
   "azure-neural-tts": {url:"https://azure.microsoft.com/en-us/products/ai-services/ai-speech", how:"Free F0 tier: 0.5M characters/month"},
   "minimax-speech": {url:"https://www.minimax.io/audio", how:"Free trial credits in the MiniMax Audio web app"},
-  "fish-audio-s2": {url:"https://github.com/fishaudio/fish-speech", how:"Open-weights fish-speech to run locally; hosted trial at fish.audio"},
+  "fish-audio-s3": {url:"https://fish.audio", how:"Free 's3-pro-free' tier through Dec 31, 2026 (non-realtime/dev use); open-weights fish-speech to self-host"},
   "openai-gpt-realtime": {url:"https://openai.fm", how:"Free no-signup browser demo of gpt-4o-mini-tts (13 voices)"},
   "cartesia-sonic-3": {url:"https://cartesia.ai", how:"Free plan with monthly playground + API credits"},
   "inworld-tts-2": {url:"https://inworld.ai/tts", how:"Free monthly TTS minutes; cheap on-demand beyond that"},
   "deepseek-v4-pro": {url:"https://huggingface.co/deepseek-ai", how:"Open weights on Hugging Face — free to self-host"},
   "glm-5-3": {url:"https://huggingface.co/zai-org", how:"Open weights on Hugging Face — free to self-host"},
+  "amazon-ergo": {url:"https://huggingface.co/amazon", how:"Open weights (Amazon Ergo Open-Weights License, commercial use OK) — free to self-host"},
+  "qwen4-35b-a3b": {url:"https://huggingface.co/Qwen", how:"Open weights, Apache 2.0 — free to run locally (32GB laptop)"},
   "chatterbox": {url:"https://github.com/resemble-ai/chatterbox", how:"MIT open weights — free to self-host"},
   "kokoro-82m": {url:"https://huggingface.co/hexgrad/Kokoro-82M", how:"Apache 2.0 open weights — free to self-host commercially"},
   "zonos3-mini": {url:"https://huggingface.co/Zyphra/ZONOS3-Mini", how:"Apache 2.0 open weights — free to self-host (runs on-device / in-browser)"},
