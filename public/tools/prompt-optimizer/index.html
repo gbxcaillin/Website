@@ -566,7 +566,7 @@ body{background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.6;f
   <div class="wordmark">GBX</div>
   <div class="lockup">Professional&nbsp;&nbsp;Services</div>
   <div class="rule"></div>
-  Prompt Optimizer. Research-backed prompt engineering for <span id="footerModelCount">165</span> AI models.<br>
+  Prompt Optimizer. Research-backed prompt engineering for <span id="footerModelCount">173</span> AI models.<br>
   A free tool by <a href="https://gbxps.com?utm_source=prompt-optimizer&amp;utm_medium=footer&amp;utm_campaign=ai-funnel" target="_blank" rel="noopener" style="color:#fff;border-bottom:1px solid rgba(255,255,255,.4);text-decoration:none">gbxps.com</a> &middot; GBX PS PTY LTD &copy; 2026
 </footer>
 
@@ -574,6 +574,8 @@ body{background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.6;f
 // spec: specialty ratings 1-10 per model (research-based). Keys map to SPECIALTIES labels below.
 const MODELS = [
   // === VIDEO MODELS ===
+  {id:"pixverse-v7",name:"PixVerse V7",type:"video",family:"PixVerse",desc:"New AA text-to-video arena #1 (Dec 15): 3-60s clips up to 2K with native audio; faster & cheaper than V6",provider:"PixVerse",spec:{cin:9,mot:9,con:8,aud:8,story:8,speed:8}},
+  {id:"happywan",name:"HappyWan",type:"video",family:"HappyWan",desc:"Alibaba's hosted flagship (Dec 7): co-#1 image-to-video on the AA arena; 45s/1080p with native audio, ~70 references & multi-camera cuts",provider:"Alibaba",spec:{ref:10,cin:9,aud:8,con:8,mot:8,story:8}},
   {id:"seadance-2.5",name:"Seedance 2.5",type:"video",family:"Seedance",desc:"Cinematic videos with audio & multi-shots",provider:"ByteDance",spec:{story:10,ref:10,cin:9,aud:9,con:9,mot:8}},
   {id:"seadance-2.5-flash",name:"Seedance 2.5 Flash",type:"video",family:"Seedance",desc:"Speed/cost 2.5 variant (Nov 12): 480p/720p with audio, 30s clips, up to 20 references",provider:"ByteDance",spec:{speed:9,story:8,aud:8,con:8,cin:7}},
   {id:"minimax-h3",name:"MiniMax H3",type:"video",family:"MiniMax",desc:"2K cinematic video with native audio",provider:"MiniMax",spec:{cin:9,aud:9,mot:8,con:8,story:8}},
@@ -633,9 +635,12 @@ const MODELS = [
   {id:"nano-banana-2",name:"Nano Banana 2",type:"image",family:"Nano Banana",desc:"Google's Gemini 3.1 Flash image model",provider:"Google",spec:{edit:10,text:9,photo:9,adh:9,port:8}},
   {id:"seedream-5-5",name:"Seedream 5.5",type:"image",family:"Seedream",desc:"ByteDance's newest (Nov 9): native RGBA transparency & pixel-stable editing across up to 100 rounds",provider:"ByteDance",spec:{photo:9,text:9,adh:9,port:9,edit:9}},
   {id:"seedream-5.0-pro",name:"Seedream 5.0 Pro",type:"image",family:"Seedream",desc:"ByteDance's flagship 5.0 image model",provider:"ByteDance",spec:{photo:9,text:9,adh:9,port:9,edit:8}},
+  {id:"nano-banana-3",name:"Nano Banana 3",type:"image",family:"Nano Banana",desc:"Google's editing-first model (Dec 8 GA): layer splitting, hex recolor, transparent/SVG output, native 1K-2K + 8K upscale; AA T2I #4",provider:"Google",spec:{edit:10,text:9,photo:9,adh:9,design:9}},
+  {id:"midjourney-v9",name:"Midjourney V9",type:"image",family:"Midjourney",desc:"Midjourney's new default (Dec 9): ~4x longer prompts with tighter adherence, Thinking mode, 4K upscaler, paragraph text & diagrams",provider:"Midjourney",spec:{illus:9,photo:8,design:8,adh:8,text:7}},
   {id:"nano-banana-pro",name:"Nano Banana Pro",type:"image",family:"Nano Banana",desc:"Google's premium image model",provider:"Google",spec:{edit:10,text:10,photo:9,adh:9,design:8}},
   {id:"recraft-v4-1",name:"Recraft V4.1",type:"image",family:"Recraft",desc:"Recraft's image & native SVG model (V4.1 Vector/Utility/Pro tiers)",provider:"Recraft",spec:{design:10,text:9,illus:9,photo:7}},
   {id:"ideogram-4-6",name:"Ideogram 4.6",type:"image",family:"Ideogram",desc:"Ideogram's native-4K generation + editing (Nov 19): Precise Edit, strong realism, color accuracy & text",provider:"Ideogram",spec:{text:9,design:9,edit:9,adh:8,photo:8,illus:7}},
+  {id:"ideogram-4-6-dev",name:"Ideogram 4.6 Dev",type:"image",family:"Ideogram",desc:"Open-weights 4.6 variant (Dec 9): 9.3B gen+edit checkpoint, runs on a 24GB GPU; non-commercial / under-$1M license, no hosted Precise Edit",provider:"Ideogram",spec:{text:9,design:8,edit:8,adh:8}},
   {id:"kling-image-4-0",name:"Kling Image 4.0",type:"image",family:"Kling",desc:"Kuaishou's native-8K stills (Nov 17): up to 2,000-char text rendering, 10-image sets",provider:"Kuaishou",spec:{text:9,photo:8,edit:8,adh:8,design:8}},
   {id:"ideogram-4",name:"Ideogram 4.0",type:"image",family:"Ideogram",desc:"Prior design-first model; superseded by Ideogram 4.5 / 4.6",provider:"Ideogram",spec:{text:9,design:9,adh:8,photo:7,illus:7,speed:7}},
   {id:"wan-2.7-i",name:"Wan 2.7",type:"image",family:"Wan",desc:"Alibaba's image model with facial control & text rendering",provider:"Alibaba",spec:{port:9,text:9,photo:8}},
@@ -693,10 +698,11 @@ const MODELS = [
   {id:"ace-step-1-5",name:"ACE-Step 1.5",type:"audio",family:"ACE-Step",desc:"Fastest open-weights full-song model",provider:"ACE Studio + StepFun",spec:{song:7,inst:7,control:7,speed:10}},
   {id:"riffusion-fuzz",name:"Riffusion FUZZ",type:"audio",family:"Riffusion",desc:"Free, no-signup song generation",provider:"Riffusion",spec:{song:6,inst:6,sfx:3,control:5,speed:8}},
   {id:"lyria-realtime",name:"Lyria RealTime",type:"audio",family:"Lyria",desc:"Interactive real-time music jamming",provider:"Google DeepMind",spec:{inst:8,control:8,speed:9}},
+  {id:"magenta-rt-3",name:"Magenta RealTime 3",type:"audio",family:"Magenta",desc:"Google's open-weights real-time music model (Dec 8): ~40ms live audio-driven accompaniment (bass/drums/other), stereo 48kHz, local on Apple Silicon",provider:"Google DeepMind",spec:{inst:8,control:8,speed:10}},
   {id:"meta-musicgen",name:"MusicGen",type:"audio",family:"AudioCraft",desc:"Open-weights instrumental baseline, self-hostable",provider:"Meta AI",spec:{song:2,inst:6,sfx:3,control:5,speed:5}},
   // — Voice / TTS —
   {id:"elevenlabs-realtime",name:"ElevenLabs Realtime v1",type:"audio",family:"ElevenLabs",desc:"Realtime agent voice (Nov 2): Mini (fastest) and Max (reasons before replying) tiers",provider:"ElevenLabs",spec:{voice:8,control:8,speed:9}},
-  {id:"assemblyai-tts-1",name:"AssemblyAI TTS-1",type:"audio",family:"AssemblyAI",desc:"Voice-agent TTS (Oct 27): ~47ms first-audio, instant cloning, 4,000+ voices",provider:"AssemblyAI",spec:{voice:8,control:7,speed:10}},
+  {id:"assemblyai-tts-1",name:"AssemblyAI TTS-1.1",type:"audio",family:"AssemblyAI",desc:"Voice-agent TTS (v1.1, Dec 7): 25 languages, ~60ms first-audio, instant cloning; now a mandatory watermark on all output",provider:"AssemblyAI",spec:{voice:8,control:7,speed:10}},
   {id:"elevenlabs-v3",name:"ElevenLabs v3",type:"audio",family:"ElevenLabs",desc:"Most expressive TTS with inline audio tags",provider:"ElevenLabs",spec:{voice:10,control:9,speed:6}},
   {id:"hume-octave-2",name:"Hume Octave 2",type:"audio",family:"Hume AI",desc:"Emotionally-aware LLM speech engine",provider:"Hume AI",spec:{voice:9,control:9,speed:6}},
   {id:"google-gemini-tts",name:"Gemini TTS (Chirp 3 HD)",type:"audio",family:"Google Cloud",desc:"Directable multilingual cloud TTS with cloning",provider:"Google",spec:{voice:9,control:8,speed:8}},
@@ -725,7 +731,8 @@ const MODELS = [
   {id:"claude-sonnet-5",name:"Claude Sonnet 5",type:"text",family:"Claude",desc:"Fast, capable Claude for creative work and app building; superseded by Sonnet 5.5",provider:"Anthropic",spec:{game:9,write:9,world:9,brain:8,follow:9,long:9}},
   {id:"claude-haiku-5-5",name:"Claude Haiku 5.5",type:"text",family:"Claude",desc:"Anthropic's cheap, fast small model (Oct 7): ~75% cheaper, big agentic jump; supersedes Haiku 4.5",provider:"Anthropic",spec:{game:7,write:7,world:6,brain:6,follow:8,long:7}},
   {id:"claude-haiku-4-5",name:"Claude Haiku 4.5",type:"text",family:"Claude",desc:"Quick, affordable Claude for drafts; superseded by Haiku 5.5",provider:"Anthropic",spec:{game:7,write:7,world:7,brain:7,follow:8,long:7}},
-  {id:"gpt-6-2-astra",name:"ChatGPT (GPT-6.2 Astra)",type:"text",family:"ChatGPT",desc:"OpenAI's new frontier (Nov 17): #3 on the AA Intelligence Index, ~1/3 the cost of GPT-6 Astra; reasoning/agents strong, prose weak",provider:"OpenAI",spec:{game:9,write:5,world:6,brain:10,follow:9,long:8}},
+  {id:"gpt-6-3-astra",name:"ChatGPT (GPT-6.3 Astra)",type:"text",family:"ChatGPT",desc:"OpenAI's new flagship (Dec 11): AA Index #2 (64), native audio+video input & 24h Persistent mode; ~1/4 the per-task cost of Fable 5.2",provider:"OpenAI",spec:{game:9,write:5,world:6,brain:10,follow:9,long:9}},
+  {id:"gpt-6-2-astra",name:"ChatGPT (GPT-6.2 Astra)",type:"text",family:"ChatGPT",desc:"OpenAI's prior frontier (Nov 17); superseded by GPT-6.3 Astra (Dec 11). Reasoning/agents strong, prose weak",provider:"OpenAI",spec:{game:9,write:5,world:6,brain:10,follow:9,long:8}},
   {id:"gpt-6-2-sol",name:"ChatGPT (GPT-6.2 Sol)",type:"text",family:"ChatGPT",desc:"OpenAI's efficient everyday tier, GPT-6.2 generation (Nov 17)",provider:"OpenAI",spec:{game:8,write:8,world:8,brain:8,follow:8,long:7}},
   {id:"gpt-6-astra",name:"ChatGPT (GPT-6 Astra)",type:"text",family:"ChatGPT",desc:"OpenAI's prior flagship; reasoning/agents strong, prose weak; superseded by GPT-6.2 Astra (Nov 17)",provider:"OpenAI",spec:{game:9,write:5,world:6,brain:10,follow:9,long:8}},
   {id:"gpt-5-6-sol",name:"ChatGPT (GPT-6 Sol)",type:"text",family:"ChatGPT",desc:"OpenAI's best-writing tier; strong agentic coding; superseded by GPT-6.2 Sol (Nov 17)",provider:"OpenAI",spec:{game:8,write:8,world:8,brain:8,follow:8,long:7}},
@@ -745,6 +752,7 @@ const MODELS = [
   {id:"qwen4-35b-a3b",name:"Qwen4-35B-A3B",type:"text",family:"Qwen",desc:"Alibaba's first open-weight Qwen4 (Dec 3): Apache 2.0, ~35B/3.8B-active MoE, runs on a laptop; multimodal input",provider:"Alibaba",spec:{game:7,write:6,world:6,brain:6,follow:7,long:9}},
   {id:"glm-5-4",name:"GLM-5.4",type:"text",family:"GLM",desc:"Z.ai's first Loop Transformer flagship (API GA Dec 2): adds vision; vendor claims 2-3T-dense-class intelligence (no independent score yet)",provider:"Zhipu / Z.ai",spec:{game:8,write:6,world:6,brain:8,follow:8,long:9}},
   {id:"deepseek-v4-pro",name:"DeepSeek V4-Pro",type:"text",family:"DeepSeek",desc:"Open-weights; best single-shot spec-to-patch code generation",provider:"DeepSeek",spec:{game:9,write:6,world:6,brain:8,follow:7,long:7}},
+  {id:"deepseek-v4-1-flash",name:"DeepSeek V4.1-Flash",type:"text",family:"DeepSeek",desc:"Open-weights MIT fast tier (Dec 14 update): native vision & strong autonomous computer-use; small/efficient, not frontier-intelligence",provider:"DeepSeek",spec:{game:7,write:6,world:6,brain:6,follow:7,long:7}},
   {id:"glm-5-3",name:"GLM-5.3",type:"text",family:"GLM",desc:"Open-weights; superseded by GLM-5.4 (Dec 2) as Z.ai's flagship",provider:"Zhipu / Z.ai",spec:{game:8,write:6,world:6,brain:7,follow:8,long:9}},
   {id:"grok-4-7",name:"Grok 4.7",type:"text",family:"Grok",desc:"xAI's frontier (Sep 21): budget long-horizon agentic work; coding & instruction trail, verbose",provider:"xAI",spec:{game:7,write:9,world:9,brain:9,follow:7,long:8}},
   {id:"grok-4-6",name:"Grok 4.6",type:"text",family:"Grok",desc:"xAI's prior model; unconventional ideation and worldbuilding",provider:"xAI",spec:{game:7,write:9,world:9,brain:9,follow:7,long:6}},
@@ -801,7 +809,9 @@ const SENTIMENT_DATE = "Dec 2026";
 const SENTIMENT = {
   // — Text / LLM —
   "claude-fable-5-2": {mood:"loved", note:"Still #1 on the AA Intelligence Index as of late Nov, holding the top spot through the GPT-6.2 and Gemini 4 wave: ~30% faster than 5.1 at $8/$40. The top 10 reshuffled beneath it (GPT-6.2 Astra #3, Gemini 4 Neon #6, Carbon #8), but Fable 5.2 leads. No free path.", adj:{}},
-  "gpt-6-2-astra": {mood:"loved", note:"OpenAI's Nov 17 frontier: #3 on the AA Intelligence Index (62.2) and the new #2-vendor behind Fable 5.2, at ~1/3 the cost of GPT-6 Astra. OpenAI's first model rated 'High' for AI self-improvement. Reasoning and agents strong; prose still the weak spot.", adj:{brain:1, write:-1}},
+  "gpt-6-3-astra": {mood:"loved", note:"OpenAI's Dec 11 flagship: #2 on the AA Intelligence Index (64), one point behind Fable 5.2, and OpenAI's first model with native audio AND video input, plus a 24h Persistent mode in Codex. ~1/4 the per-task cost of Fable 5.2. Caveat: hallucination rose (abstains less) vs Fable 5.2. Reasoning/agents strong, prose weak.", adj:{brain:1, write:-1}},
+  "gpt-6-2-astra": {mood:"gap", note:"Superseded by GPT-6.3 Astra (Dec 11), +2 index points at the same price. Still strong on reasoning and agentic builds; prose its genuine weakness.", adj:{brain:1, write:-1}},
+  "deepseek-v4-1-flash": {mood:"sleeper", note:"DeepSeek's open-weights (MIT) fast tier, updated Dec 14: native vision and a notable jump in autonomous computer-use for a small/efficient model, free to self-host. Not a frontier-intelligence contender — reach for it for cheap local multimodal and agentic loops, not hardest reasoning.", adj:{}},
   "gpt-6-2-sol": {mood:"loved", note:"The Sol tier refreshed to the GPT-6.2 generation (Nov 17): OpenAI's efficient everyday/agentic pick, a notch below Astra on raw reasoning.", adj:{}},
   "gemini-4-neon": {mood:"loved", note:"Google's Nov 18 agentic frontier: #6 on the AA Index (61.5) and #1 on Google's Legal Research and Tax agent benches, with strong fast task completion. Paid only (API/AI Studio, Gemini app Pro/Ultra).", adj:{}},
   "gemini-4-carbon": {mood:"mixed", note:"Google's first Gemini 4 frontier tier to reach GA (Nov 10): #8 on the AA Index (60.1). Capable but paid-only (no free/Plus access), and already flanked by the newer Neon.", adj:{}},
@@ -848,6 +858,9 @@ const SENTIMENT = {
   "gpt-image-2-5-sunburst": {mood:"loved", note:"Held #1 on both arenas from Sep 8 until GPT Image 2.6 passed it (Nov 4): now #2-3 but still excellent — sharp detail, natural lighting, reliable multi-turn edits. Nano Banana 2 still wins some pure-photorealism rounds.", adj:{}},
   "gpt-image-2-5-flare": {mood:"loved", note:"The fast 2.5 tier that debuted #2 behind its own Sunburst sibling; now behind the 2.6 pair but still near-flagship quality at a fraction of GPT Image 2's cost.", adj:{}},
   "gpt-image-2": {mood:"gap", note:"Superseded by the GPT Image 2.5 and 2.6 generations; still imprecise for exact graphic design/layout and prone to shading degradation after repeated edits, though text and realism are strong.", adj:{design:-2, edit:-1, text:1, photo:1}},
+  "nano-banana-3": {mood:"loved", note:"Google's Dec 8 editing-first model, GA and free in the Gemini app: splits a flat image into background/object/text layers, recolors by hex, outputs transparent/SVG with editable text, native 1K-2K with 8K upscale. Launched #4 on AA text-to-image (~1212) behind the GPT Image 2.6 pair; ~5th on editing.", adj:{}},
+  "midjourney-v9": {mood:"loved", note:"Became Midjourney's default Dec 9: ~4x longer prompts with tighter adherence, a Thinking mode, a 4K upscaler and paragraph-length text/diagrams, with a live preview as you type. No published arena placement (Midjourney doesn't benchmark) and no free plan — subscription from ~$10/mo.", adj:{}},
+  "ideogram-4-6-dev": {mood:"sleeper", note:"Open-weights 4.6 variant (Dec 9): a 9.3B gen+edit checkpoint that fits a single 24GB GPU (fp8/nf4), free to self-host under a non-commercial / under-$1M-revenue license. Lacks the hosted 'Precise Edit' mode, so not identical to the hosted 4.6.", adj:{}},
   "nano-banana-2-1": {mood:"loved", note:"Oct Flash update to Nano Banana 2 claiming better quality, prompt adherence, multi-turn consistency and text rendering with native 4K — Google's own numbers, no independent arena data yet, so treat the quality claims as provisional.", adj:{}},
   "nano-banana-2": {mood:"mixed", note:"Slipping down the boards (~#6-9) after the GPT 2.5 / MAI 2.6 / Reve / Muse wave, but still the go-to for skin, materials, cinematic light and product hero shots; loses on instruction-following and text.", adj:{photo:-1, text:1, adh:1}},
   "reve-2-1": {mood:"sleeper", note:"Layout-first, native 4K; ranks above Nano Banana 2 and Seedream on the arena — the posters / dense-layout / exact-text pick, with famously cheap iterative edits.", adj:{}},
@@ -887,15 +900,18 @@ const SENTIMENT = {
   "luma-ray-3-2": {mood:"sleeper", note:"Beloved in film/post for HDR/EXR export and 16-keyframe direction; low mindshare among casual prompters, and no audio generation.", adj:{ref:1}},
   "hunyuanvideo-1-5": {mood:"loved", note:"The open-source darling: 'SOTA you can actually run' in ~14GB VRAM, with a fast ComfyUI + LoRA ecosystem; no native audio.", adj:{speed:1}},
   "vidu-s1": {mood:"hype", note:"Opens the real-time interactive category (live voice-driven avatars); genuine excitement tempered by 540p and its narrow scope — it streams characters, it doesn't render finished clips.", adj:{}},
-  "magi-2": {mood:"loved", note:"Sand AI's preview shipped as the full model (Nov 24) and took #1 image-to-video on the AA arena (tied with Seedance 2.5): 1080p with synced dialogue/SFX/music in one pass, reference inputs and built-in editing, at ~$0.08/sec — roughly a seventh of comparable rivals. Open weights announced but not out yet.", adj:{}},
+  "magi-2": {mood:"loved", note:"Sand AI's full model (Nov 24) held image-to-video #1 until PixVerse V7 and HappyWan passed it (now ~#4 on the AA I2V arena): still a strong, cheap option — 1080p with synced dialogue/SFX/music in one pass at ~$0.08/sec, roughly a seventh of comparable rivals. Open weights announced but not out yet.", adj:{}},
   "seadance-2.5-flash": {mood:"sleeper", note:"A speed/cost cut of Seedance 2.5 (Nov 12): ~2x faster and ~a third cheaper with audio and 30s clips kept, but capped at 480p/720p and 20 references. The high-volume draft tier of the 2.5 line.", adj:{}},
-  "wan-3.0-v": {mood:"sleeper", note:"Now #1 on the text-to-video arena: 'not the image-quality ceiling, but possibly the most usable video model for ordinary people' — strong object permanence; weak on dialogue, in-frame text and crowds; no open weights shipped, which irritates the community.", adj:{con:1}},
+  "pixverse-v7": {mood:"loved", note:"Launched Dec 15 straight to #1 on the AA text-to-video arena (1209), unseating Wan 3.0, and ties for #1 on image-to-video: 3-60s clips up to 2K with native audio, faster and cheaper than V6. Free daily credits (watermarked, low-res) on the PixVerse app.", adj:{}},
+  "happywan": {mood:"loved", note:"Alibaba's hosted Dec 7 flagship (ran anonymously as 'Black Falcon'): ties PixVerse V7 for #1 on the AA image-to-video arena and #2 on text-to-video, with 45s/1080p clips, native audio, ~70 reference inputs and multi-camera cuts in one generation. Widely assumed to be Wan 4.0 but unconfirmed. Paid API; 2 free gens via Higgsfield.", adj:{}},
+  "wan-3.0-v": {mood:"sleeper", note:"Held the text-to-video arena #1 through late Nov but slipped to ~#5 after PixVerse V7 and HappyWan landed (Dec): still 'possibly the most usable video model for ordinary people' with strong object permanence; weak on dialogue, in-frame text and crowds; no open weights shipped.", adj:{con:1}},
   "happyhorse-1.1": {mood:"gap", note:"Topped every arena board in April but slid to mid-pack (#7-9) by September as rivals shipped faster; the prompting conventions still hold.", adj:{cin:-1}},
   "happyhorse": {mood:"gap", note:"The family topped the arenas in April but has slid to mid-pack as rivals shipped faster.", adj:{cin:-1}},
   "minimax-h3-max": {mood:"hype", note:"fal's post-trained speed variant instantly topped the I2V-with-audio arena — the 5s-clip-in-under-3s speed is a real breakthrough, but the top rankings lean on fal's own evals and the model is days old.", adj:{}},
   // — Audio / Music —
   "elevenlabs-realtime": {mood:"loved", note:"ElevenLabs' realtime voice/agent models, rolled out to all workspaces Nov 2: a Mini tier (fastest, cheapest default) and a Max tier that reasons before responding for complex tool-calling agents. Direct rival to OpenAI gpt-realtime and Cartesia Sonic.", adj:{}},
-  "assemblyai-tts-1": {mood:"sleeper", note:"AssemblyAI's first TTS (Oct 27), built for voice agents and live calls: a self-reported ~47ms median time-to-first-audio (fastest of six providers it tested), instant cloning and 4,000+ voices, and priced to undercut on telephony. English-led, six languages.", adj:{}},
+  "assemblyai-tts-1": {mood:"sleeper", note:"AssemblyAI's voice-agent TTS; v1.1 (Dec 7) widened it from 6 to 25 languages with code-switching, ~60ms first-audio and instant cloning, still priced to undercut on telephony. Catch: v1.1 adds a mandatory, non-removable watermark on every clip (incl. cloned/streaming).", adj:{}},
+  "magenta-rt-3": {mood:"sleeper", note:"Google's open-weights real-time music model (Dec 8): jams along to your live playing with ~40ms latency, taking live audio as control (v1 used MIDI) and running locally on Apple Silicon. A free, local 'jam partner' for bass/drums/accompaniment rather than a full-song generator like Suno/Udio.", adj:{}},
   "maya-2-native": {mood:"sleeper", note:"An open-weights (Apache 2.0) 2.5B multilingual TTS (Oct 25) covering 11 Indian languages plus English — a genuinely free, self-hostable option for that language set rather than a premium-VO engine.", adj:{}},
   "suno-v5-5": {mood:"mixed", note:"v6/v6-wild/v6-mini shipped Sep 9 and retired the whole pre-v6 line; broadly agreed to sound cleaner than v5.5 with a real section-editing leap, but the launch collided with the Sep 3 download caps (free = 7 lifetime downloads) and the forced retirement, so 'best model yet' sits next to 'I'm cancelling'.", adj:{control:1, song:-1}},
   "suno-speech": {mood:"loved", note:"A novel single model (free beta, Oct 1) that generates spoken voice + an original music bed together as one cohesive take; rough edges on accents and pause length are expected at this stage.", adj:{}},
@@ -957,7 +973,9 @@ const FREE_ACCESS = {
   "nano-banana-2-1": {url:"https://gemini.google.com", how:"Free in the Gemini app + AI Studio (daily cap)"},
   "nano-banana-2": {url:"https://gemini.google.com", how:"Free in the Gemini app + AI Studio (daily cap)"},
   "nano-banana-2-lite": {url:"https://gemini.google.com", how:"Free in the Gemini app (daily cap)"},
+  "nano-banana-3": {url:"https://gemini.google.com", how:"Free in the Gemini app (daily caps; API is paid)"},
   "nano-banana-pro": {url:"https://gemini.google.com", how:"Free in the Gemini app + AI Studio (daily cap)"},
+  "ideogram-4-6-dev": {url:"https://ideogram.ai/models/4.6-dev/", how:"Open weights — free to self-host (non-commercial / under $1M revenue)"},
   "nano-banana": {url:"https://gemini.google.com", how:"Free in the Gemini app (daily cap)"},
   "seedream-5-5": {url:"https://dreamina.capcut.com", how:"Free daily credits on Dreamina / Jimeng (rollout in progress across ByteDance apps)"},
   "seedream-5.0-pro": {url:"https://dreamina.capcut.com", how:"Free daily credits on Dreamina (flagship draws more per image)"},
@@ -988,6 +1006,8 @@ const FREE_ACCESS = {
   "flux-1-dev": {url:"https://huggingface.co/black-forest-labs", how:"Open weights on Hugging Face (non-commercial) — run it yourself"},
   "mai-image-2-5": {url:"https://copilot.microsoft.com", how:"Free in Microsoft Copilot (with a Microsoft account)"},
   // — Video —
+  "pixverse-v7": {url:"https://pixverse.ai", how:"Free plan: signup bonus + ~30 daily credits (≤540p, watermarked, non-commercial)"},
+  "happywan": {url:"https://higgsfield.ai/happy-wan", how:"2 free generations with a Higgsfield account (Alibaba's own API has no free tier)"},
   "seadance-2.5": {url:"https://dreamina.capcut.com", how:"Free daily credits on Dreamina / Jimeng (ByteDance)"},
   "seadance-2.5-flash": {url:"https://dreamina.capcut.com", how:"Free trial credits on the Dreamina app (vary; no free API)"},
   "seadance-2.0": {url:"https://dreamina.capcut.com", how:"Free daily credits on Dreamina / Jimeng"},
@@ -1033,6 +1053,7 @@ const FREE_ACCESS = {
   "ace-step-1-5": {url:"https://github.com/ace-step/ACE-Step-1.5", how:"Open weights, Apache 2.0 — free for commercial use"},
   "riffusion-fuzz": {url:"https://www.riffusion.com", how:"Free public beta, no login, effectively unlimited"},
   "lyria-realtime": {url:"https://aitestkitchen.withgoogle.com", how:"Free real-time jamming via Google MusicFX (Google account)"},
+  "magenta-rt-3": {url:"https://huggingface.co/google/magenta-realtime-3", how:"Open weights (CC-BY 4.0) — free local on Apple Silicon"},
   "meta-musicgen": {url:"https://github.com/facebookresearch/audiocraft", how:"Open weights — run locally (weights are CC BY-NC, non-commercial)"},
   "elevenlabs-realtime": {url:"https://elevenlabs.io", how:"Free tier (monthly character credits; watermarked, non-commercial)"},
   "maya-2-native": {url:"https://huggingface.co/maya-research", how:"Open weights, Apache 2.0 — free to self-host"},
@@ -1046,6 +1067,7 @@ const FREE_ACCESS = {
   "cartesia-sonic-3": {url:"https://cartesia.ai", how:"Free plan with monthly playground + API credits"},
   "inworld-tts-2": {url:"https://inworld.ai/tts", how:"Free monthly TTS minutes; cheap on-demand beyond that"},
   "deepseek-v4-pro": {url:"https://huggingface.co/deepseek-ai", how:"Open weights on Hugging Face — free to self-host"},
+  "deepseek-v4-1-flash": {url:"https://huggingface.co/deepseek-ai", how:"Open weights, MIT — free to self-host; also free in the DeepSeek web/app"},
   "glm-5-3": {url:"https://huggingface.co/zai-org", how:"Open weights on Hugging Face — free to self-host"},
   "amazon-ergo": {url:"https://huggingface.co/amazon", how:"Open weights (Amazon Ergo Open-Weights License, commercial use OK) — free to self-host"},
   "qwen4-35b-a3b": {url:"https://huggingface.co/Qwen", how:"Open weights, Apache 2.0 — free to run locally (32GB laptop)"},
